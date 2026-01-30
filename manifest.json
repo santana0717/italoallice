@@ -1,0 +1,15 @@
+{
+  "name": "FinanceFlow",
+  "short_name": "FinanceFlow",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f111a",
+  "theme_color": "#5b6bff",
+  "icons": [
+    {
+      "src": "assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="FinanceFlow - Controle de fluxo financeiro moderno e produtivo." />
+    <title>FinanceFlow</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="icon" href="assets/icons/icon.svg" />
+  </head>
+  <body>
+    <div id="app" class="app">
+      <aside class="sidebar" aria-label="Menu principal">
+        <div class="sidebar__brand">
+          <span class="logo">⚡</span>
+          <div>
+            <button id="appNameBtn" class="app-name" aria-label="Editar nome do app">
+              FinanceFlow
+            </button>
+            <p class="app-subtitle">Fluxo financeiro inteligente</p>
+          </div>
+        </div>
+        <nav class="sidebar__nav" role="navigation">
+          <a href="#/dashboard" class="nav-link" data-route="dashboard">Dashboard</a>
+          <a href="#/accounts" class="nav-link" data-route="accounts">Contas</a>
+          <a href="#/transactions" class="nav-link" data-route="transactions">Transações</a>
+          <a href="#/budgets" class="nav-link" data-route="budgets">Categorias & Orçamento</a>
+          <a href="#/goals" class="nav-link" data-route="goals">Metas</a>
+          <a href="#/reports" class="nav-link" data-route="reports">Relatórios</a>
+          <a href="#/settings" class="nav-link" data-route="settings">Configurações</a>
+        </nav>
+        <div class="sidebar__footer">
+          <button id="themeToggle" class="btn btn--ghost">🌙 Modo escuro</button>
+          <button id="privacyToggle" class="btn btn--ghost">👁️ Ocultar valores</button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="topbar__left">
+            <button id="drawerToggle" class="icon-btn" aria-label="Abrir menu">☰</button>
+            <div class="search">
+              <input id="globalSearch" type="search" placeholder="Buscar transações, contas, categorias..." aria-label="Busca global" />
+            </div>
+          </div>
+          <div class="topbar__actions">
+            <button id="quickAdd" class="btn btn--primary">+ Nova transação</button>
+            <div class="dropdown">
+              <button class="icon-btn" aria-haspopup="true" aria-expanded="false" data-dropdown="userMenu">⚙️</button>
+              <div id="userMenu" class="dropdown__menu" role="menu">
+                <button class="dropdown__item" data-action="export">Exportar</button>
+                <button class="dropdown__item" data-action="import">Importar</button>
+                <button class="dropdown__item" data-action="lock">Bloquear</button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <section id="routeView" class="view" tabindex="-1"></section>
+      </main>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Menu inferior">
+      <a href="#/dashboard" class="bottom-nav__item" data-route="dashboard">🏠</a>
+      <a href="#/transactions" class="bottom-nav__item" data-route="transactions">💳</a>
+      <a href="#/budgets" class="bottom-nav__item" data-route="budgets">📊</a>
+      <a href="#/reports" class="bottom-nav__item" data-route="reports">📈</a>
+      <a href="#/settings" class="bottom-nav__item" data-route="settings">⚙️</a>
+    </nav>
+
+    <div id="modalRoot" class="modal-root" aria-live="polite"></div>
+    <div id="toastRoot" class="toast-root" aria-live="polite"></div>
+    <div id="tooltip" class="tooltip" role="tooltip"></div>
+
+    <div id="lockScreen" class="lock-screen hidden" aria-hidden="true">
+      <div class="lock-card">
+        <h2>FinanceFlow bloqueado</h2>
+        <p>Digite sua senha para continuar.</p>
+        <form id="unlockForm">
+          <input type="password" id="unlockPassword" placeholder="Senha" required />
+          <button class="btn btn--primary" type="submit">Desbloquear</button>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="assets/js/app.js"></script>
+  </body>
+</html>
